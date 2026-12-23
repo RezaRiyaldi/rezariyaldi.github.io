@@ -22,7 +22,7 @@
 
   <script src="{{ '/asset/js/main.js' | relative_url }}" defer></script>
   {% if page.layout == 'contact' %}
-  <script src="https://js.hcaptcha.com/1/api.js?hl={{ lang }}" async defer></script>
+  <script src="https://js.hcaptcha.com/1/api.js?hl={{ lang }}&recaptchacompat=off" async defer></script>
   {% endif %}
 </body>
 </html>
