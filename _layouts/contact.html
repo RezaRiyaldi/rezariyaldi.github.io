@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% assign page_data = t.contactPage %}
+{% assign s = site.data.site %}
+<main id="main">
+  <header class="container page-head">
+    <p class="eyebrow" data-reveal>{{ page_data.eyebrow }}</p>
+    <h1 data-reveal>{{ page_data.title }}</h1>
+    <p class="lead" data-reveal>{{ page_data.lead }}</p>
+  </header>
+
+  <section class="section section--flush" aria-label="{{ page_data.eyebrow | escape }}">
+    <div class="container contact-grid">
+      <div class="contact-aside">
+        <div class="panel" data-reveal>
+          <h2 class="mono panel__title">{{ page_data.channelsTitle }}</h2>
+          <ul class="channel-list">
+            <li><a class="channel" href="mailto:{{ s.email }}">{% include icon.html name='mail' %}<span class="channel__text"><span class="channel__label">Email</span><span class="channel__value mono">{{ s.email }}</span></span>{% include icon.html name='arrowUpRight' class='icon channel__arrow' %}</a></li>
+            <li><a class="channel" href="{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='whatsapp' %}<span class="channel__text"><span class="channel__label">{{ t.whatsappLabel }}</span><span class="channel__value mono">{{ t.whatsappChat }}</span></span>{% include icon.html name='arrowUpRight' class='icon channel__arrow' %}<span class="sr-only"> ({{ t.openInNewTab }})</span></a></li>
+            <li><a class="channel" href="{{ s.linkedin }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='linkedin' %}<span class="channel__text"><span class="channel__label">LinkedIn</span><span class="channel__value mono">linkedin.com/in/reza-riyaldi-798b52319</span></span>{% include icon.html name='arrowUpRight' class='icon channel__arrow' %}<span class="sr-only"> ({{ t.openInNewTab }})</span></a></li>
+            <li><a class="channel" href="{{ s.github }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='github' %}<span class="channel__text"><span class="channel__label">GitHub</span><span class="channel__value mono">github.com/{{ s.github_user }}</span></span>{% include icon.html name='arrowUpRight' class='icon channel__arrow' %}<span class="sr-only"> ({{ t.openInNewTab }})</span></a></li>
+            <li><a class="channel" href="{{ s.cv | relative_url }}" download>{% include icon.html name='download' %}<span class="channel__text"><span class="channel__label">CV</span><span class="channel__value mono">{{ t.downloadCv }}</span></span>{% include icon.html name='arrowRight' class='icon channel__arrow' %}</a></li>
+          </ul>
+        </div>
+
+        <div class="panel" data-reveal>
+          <h2 class="mono panel__title">{{ page_data.bestFitTitle }}</h2>
+          <p>{{ page_data.bestFit }}</p>
+        </div>
+      </div>
+
+      <div class="panel panel--form" data-reveal>
+        <h2 class="panel__heading">{{ page_data.formTitle }}</h2>
+        <p class="panel__desc">{{ page_data.formDesc }}</p>
+        {% include contact-form.html %}
+      </div>
+    </div>
+  </section>
+</main>

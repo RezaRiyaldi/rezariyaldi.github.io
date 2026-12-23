@@ -1,0 +1,27 @@
+{% assign p = include.project %}
+{% assign card_lang = include.lang | default: 'en' %}
+{% if card_lang == 'id' %}
+  {% assign p_title = p.title_id | default: p.title %}
+  {% assign p_summary = p.summary_id | default: p.summary %}
+  {% assign p_category = p.category_id | default: p.category %}
+  {% assign p_base = '/id' %}
+{% else %}
+  {% assign p_title = p.title %}
+  {% assign p_summary = p.summary %}
+  {% assign p_category = p.category %}
+  {% assign p_base = '' %}
+{% endif %}
+<article class="project-card" data-reveal data-category="{{ p.category_slug }}">
+  <div class="project-card__top mono">
+    <span class="project-card__index">{% if include.index < 10 %}0{% endif %}{{ include.index }}</span>
+    <a class="project-card__category" href="{{ p_base | append: '/projects/category/' | append: p.category_slug | append: '/' | relative_url }}">{{ p_category }}</a>
+  </div>
+  <h3 class="project-card__title"><a href="{{ p_base | append: '/projects/' | append: p.slug | append: '/' | relative_url }}">{{ p_title }}<span class="sr-only"> — {{ t.readCaseStudy }}</span></a></h3>
+  <p class="project-card__summary">{{ p_summary }}</p>
+  <div class="project-card__footer">
+    <ul class="tags tags--compact">
+      {% for tech in p.stack limit: 4 %}<li class="tag mono">{{ tech }}</li>{% endfor %}
+    </ul>
+    <span class="project-card__more mono" aria-hidden="true">{{ t.readCaseStudy }} {% include icon.html name='arrowRight' %}</span>
+  </div>
+</article>

@@ -1,0 +1,126 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% assign cs = t.caseStudy %}
+{% if lang == 'id' %}
+  {% assign p_title = page.title_id | default: page.title_en %}
+  {% assign p_summary = page.summary_id | default: page.summary_en %}
+  {% assign p_role = page.role_id | default: page.role_en %}
+  {% assign p_category = page.category_id | default: page.category_en %}
+  {% assign base = '/id' %}
+{% else %}
+  {% assign p_title = page.title_en %}
+  {% assign p_summary = page.summary_en %}
+  {% assign p_role = page.role_en %}
+  {% assign p_category = page.category_en %}
+  {% assign base = '' %}
+{% endif %}
+{% assign projects_url = base | append: '/projects/' %}
+{% assign category_url = base | append: '/projects/category/' | append: page.category_slug | append: '/' %}
+{% assign total = site.data.public_projects | size %}
+{% assign next_p = nil %}
+{% for x in site.data.public_projects %}
+  {% if x.slug == page.project_slug %}
+    {% assign ni = forloop.index0 | plus: 1 %}
+    {% if ni >= total %}{% assign ni = 0 %}{% endif %}
+    {% assign next_p = site.data.public_projects[ni] %}
+  {% endif %}
+{% endfor %}
+<main id="main">
+  <article class="case-study">
+    <header class="container page-head case-study__head">
+      <nav class="breadcrumb mono" aria-label="Breadcrumb">
+        <a href="{{ base | append: '/' | relative_url }}">{{ t.breadcrumbHome }}</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ projects_url | relative_url }}">{{ cs.breadcrumb }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ p_title }}</span>
+      </nav>
+      <p class="eyebrow" data-reveal><a class="eyebrow__link" href="{{ category_url | relative_url }}">{{ p_category }}</a></p>
+      <h1 data-reveal>{{ p_title }}</h1>
+      <p class="lead" data-reveal>{{ p_summary }}</p>
+      <div data-reveal>
+        <ul class="tags">{% for tech in page.stack %}<li class="tag mono">{{ tech }}</li>{% endfor %}</ul>
+      </div>
+    </header>
+
+    <div class="container case-study__layout">
+      <aside class="case-study__aside" aria-label="{% if lang == 'id' %}Detail proyek{% else %}Project details{% endif %}">
+        <dl class="meta-list" data-reveal>
+          <div><dt class="mono">{{ t.projectPage.roleLabel }}</dt><dd>{{ p_role }}</dd></div>
+          <div><dt class="mono">{{ t.projectPage.categoryLabel }}</dt><dd>{{ p_category }}</dd></div>
+          <div><dt class="mono">{{ t.projectPage.yearLabel }}</dt><dd>{{ page.date | date: "%Y" }}</dd></div>
+          <div><dt class="mono">{{ t.projectPage.stackLabel }}</dt><dd>{{ page.stack | join: ', ' }}</dd></div>
+        </dl>
+
+        <div class="project-links" data-reveal>
+          {% if page.demo and page.demo != '' %}
+          <a class="btn btn--primary btn--small" href="{{ page.demo }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='arrowUpRight' %} {{ t.projectPage.demoLabel }}<span class="sr-only"> ({{ t.openInNewTab }})</span></a>
+          {% else %}
+          <p class="availability mono">{{ t.projectPage.noDemo }}</p>
+          {% endif %}
+          {% if page.repository and page.repository != '' %}
+          <a class="btn btn--secondary btn--small" href="{{ page.repository }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='github' %} {{ t.projectPage.repoLabel }}<span class="sr-only"> ({{ t.openInNewTab }})</span></a>
+          {% else %}
+          <p class="availability mono">{{ t.projectPage.noRepo }}</p>
+          {% endif %}
+        </div>
+
+        <a class="btn btn--secondary btn--small" href="{{ projects_url | relative_url }}" data-reveal>{% include icon.html name='arrowLeft' %} {{ cs.allProjects }}</a>
+      </aside>
+
+      <div class="case-study__body">
+        <div class="project-body" data-reveal>{{ content }}</div>
+
+        <section class="cs-section cs-section--plain" data-reveal>
+          <h2 class="mono">{{ t.projectPage.stackTitle }}</h2>
+          <ul class="tags">{% for tech in page.stack %}<li class="tag mono">{{ tech }}</li>{% endfor %}</ul>
+        </section>
+
+        <section class="cs-section cs-section--plain project-evidence" data-reveal>
+          <h2 class="mono">{{ t.projectPage.evidenceTitle }}</h2>
+          {% if page.evidence and page.evidence.size > 0 %}
+          <ul class="evidence-list">
+            {% for item in page.evidence %}
+            {% assign ev_label = item.label %}
+            {% if lang == 'id' and item.label_id %}{% assign ev_label = item.label_id %}{% endif %}
+            {% assign ev_type = t.evidenceTypes[item.type] | default: item.type %}
+            <li class="evidence-item">
+              <span class="evidence-chip mono">{{ ev_type }}</span>
+              {% if item.url and item.url != '' %}
+              <a class="evidence-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ ev_label }} {% include icon.html name='arrowUpRight' %}<span class="sr-only"> ({{ t.openInNewTab }})</span></a>
+              {% else %}
+              <span class="evidence-text">{{ ev_label }}</span>
+              {% endif %}
+              {% if item.note and item.note != '' %}<p class="evidence-note">{{ item.note }}</p>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="evidence-empty">{{ t.projectPage.noEvidence }}</p>
+          {% endif %}
+        </section>
+
+        <p class="note mono" data-reveal>{{ t.teamNote }}</p>
+      </div>
+    </div>
+
+    {% if next_p and total > 1 %}
+    {% if lang == 'id' %}
+      {% assign next_title = next_p.title_id | default: next_p.title %}
+      {% assign next_url = '/id/projects/' | append: next_p.slug | append: '/' %}
+    {% else %}
+      {% assign next_title = next_p.title %}
+      {% assign next_url = '/projects/' | append: next_p.slug | append: '/' %}
+    {% endif %}
+    <footer class="container case-study__foot" data-reveal>
+      <a class="next-link" href="{{ next_url | relative_url }}">
+        <span class="mono">{{ cs.next }}</span>
+        <span class="next-link__title">{{ next_title }} {% include icon.html name='arrowRight' %}</span>
+      </a>
+    </footer>
+    {% endif %}
+  </article>
+</main>

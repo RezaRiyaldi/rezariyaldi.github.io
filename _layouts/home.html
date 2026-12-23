@@ -1,0 +1,142 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% if lang == 'id' %}{% assign base = '/id' %}{% else %}{% assign base = '' %}{% endif %}
+{% assign home = t.home %}
+{% assign hero = home.hero %}
+{% assign exp = t.experiencePage %}
+{% assign lang_posts = site.data.lang_posts[lang] %}
+<main id="main">
+  <section class="hero" aria-label="{{ site.title | escape }} — {{ t.role | escape }}">
+    <div class="container hero__grid">
+      <div class="hero__intro" data-reveal>
+        <p class="eyebrow">{{ hero.eyebrow }}</p>
+        <h1 class="hero__name">{{ site.title }}</h1>
+        <p class="hero__tagline">{{ hero.tagline }}</p>
+        <p class="lead">{{ hero.lead }}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="{{ base | append: '/projects/' | relative_url }}">{{ hero.primaryCta }} {% include icon.html name='arrowRight' %}</a>
+          <a class="btn btn--secondary" href="{{ site.data.site.cv | relative_url }}" download>{% include icon.html name='download' %} {{ hero.secondaryCta }}</a>
+          <a class="btn btn--ghost" href="{{ base | append: '/contact/' | relative_url }}">{{ hero.tertiaryCta }}</a>
+        </div>
+      </div>
+
+      <aside class="hero__aside" aria-label="{% if lang == 'id' %}Profil singkat{% else %}Profile summary{% endif %}" data-reveal>
+        <figure class="portrait-card">
+          <div class="portrait-card__bar mono"><span class="dot" aria-hidden="true"></span>{{ hero.terminalTitle }}</div>
+          <picture class="portrait">
+            <source type="image/webp" srcset="{{ '/asset/img/profile-480.webp' | relative_url }} 480w, {{ '/asset/img/profile-800.webp' | relative_url }} 800w" sizes="(max-width: 860px) 76vw, 340px">
+            <img src="{{ '/asset/img/profile-800.jpg' | relative_url }}" width="800" height="800" alt="{% if lang == 'id' %}Foto Reza Riyaldi{% else %}Portrait of Reza Riyaldi{% endif %}" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+        <dl class="fact-list">
+          {% for fact in hero.facts %}
+          <div class="fact"><dt class="mono">{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-label="{{ home.projects.title | escape }}">
+    <div class="container">
+      {% assign projects_url = base | append: '/projects/' %}
+      {% include section-head.html eyebrow=home.projects.eyebrow title=home.projects.title desc=home.projects.desc link_url=projects_url link_label=home.projects.linkMore %}
+      <div class="project-grid">
+        {% assign shown = 0 %}
+        {% for p in site.data.public_projects %}
+          {% if p.featured == true and shown < 3 %}
+            {% assign idx = shown | plus: 1 %}
+            {% include project-card.html project=p lang=lang index=idx %}
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        {% for p in site.data.public_projects %}
+          {% if p.featured != true and shown < 3 %}
+            {% assign idx = shown | plus: 1 %}
+            {% include project-card.html project=p lang=lang index=idx %}
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-label="{{ home.about.title | escape }}">
+    <div class="container split">
+      <div class="split__head" data-reveal>
+        <p class="eyebrow">{{ home.about.eyebrow }}</p>
+        <h2>{{ home.about.title }}</h2>
+      </div>
+      <div class="split__body" data-reveal>
+        {% for paragraph in home.about.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        <a class="link-arrow mono" href="{{ base | append: '/about/' | relative_url }}">{{ home.about.link }} {% include icon.html name='arrowRight' %}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="{{ home.experience.title | escape }}">
+    <div class="container">
+      {% assign experience_url = base | append: '/experience/' %}
+      {% include section-head.html eyebrow=home.experience.eyebrow title=home.experience.title desc=home.experience.desc link_url=experience_url link_label=home.experience.linkMore %}
+      <ol class="exp-list">
+        {% for job in exp.jobs %}
+        <li class="exp-row" data-reveal>
+          <p class="exp-row__period mono">{{ job.period }}</p>
+          <div class="exp-row__body">
+            <h3>{{ job.role }}</h3>
+            <p class="exp-row__company">{{ job.company }}</p>
+            <p class="exp-row__summary">{{ job.summary }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-label="{{ home.stack.title | escape }}">
+    <div class="container">
+      {% include section-head.html eyebrow=home.stack.eyebrow title=home.stack.title desc=home.stack.desc %}
+      <div class="stack-grid">
+        {% for group in home.stack.groups %}
+        <div class="stack-group" data-reveal>
+          <h3 class="mono">{{ group.title }}</h3>
+          <ul class="tags">{% for item in group.items %}<li class="tag mono">{{ item }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="{{ home.notes.title | escape }}">
+    <div class="container">
+      {% assign blog_url = base | append: '/blog/' %}
+      {% include section-head.html eyebrow=home.notes.eyebrow title=home.notes.title desc=home.notes.desc link_url=blog_url link_label=t.allNotes %}
+      {% if lang_posts.size > 0 %}
+      <div class="post-grid">
+        {% for post in lang_posts limit: 2 %}
+          {% include post-card.html post=post lang=lang %}
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty" data-reveal>{{ home.notes.empty }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section" aria-label="{{ home.contactCta.title | escape }}">
+    <div class="container">
+      <div class="cta-panel" data-reveal>
+        <p class="eyebrow">{{ home.contactCta.eyebrow }}</p>
+        <h2>{{ home.contactCta.title }}</h2>
+        <p>{{ home.contactCta.desc }}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="{{ base | append: '/contact/' | relative_url }}">{{ home.contactCta.primary }} {% include icon.html name='arrowRight' %}</a>
+          <a class="btn btn--secondary" href="mailto:{{ site.data.site.email }}">{% include icon.html name='mail' %} {{ home.contactCta.secondary }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

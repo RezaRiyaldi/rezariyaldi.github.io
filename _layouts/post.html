@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% if lang == 'id' %}{% assign base = '/id' %}{% else %}{% assign base = '' %}{% endif %}
+<main id="main">
+  <article class="post">
+    <header class="container page-head post__head">
+      <nav class="breadcrumb mono" aria-label="Breadcrumb">
+        <a href="{{ base | append: '/' | relative_url }}">{{ t.breadcrumbHome }}</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ base | append: '/blog/' | relative_url }}">{{ t.nav.blog }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ page.title }}</span>
+      </nav>
+      {% if page.tags and page.tags.size > 0 %}
+      <p class="eyebrow" data-reveal>{{ page.tags | join: ' · ' }}</p>
+      {% endif %}
+      <h1 data-reveal>{{ page.title }}</h1>
+      <p class="lead" data-reveal>{{ page.description }}</p>
+      <p class="post__meta mono" data-reveal><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date.html date=page.date lang=lang %}</time> · {{ content | number_of_words | divided_by: 200 | at_least: 1 }} {{ t.minRead }}</p>
+    </header>
+
+    <div class="container post__layout">
+      <div class="prose" data-reveal>{{ content }}</div>
+    </div>
+
+    <footer class="container post__foot" data-reveal>
+      {% if page.tags and page.tags.size > 0 %}
+      <ul class="tags">{% for tag in page.tags %}<li class="tag mono">{{ tag }}</li>{% endfor %}</ul>
+      {% endif %}
+      <a class="btn btn--secondary" href="{{ base | append: '/blog/' | relative_url }}">{% include icon.html name='arrowLeft' %} {{ t.backToBlog }}</a>
+    </footer>
+  </article>
+</main>

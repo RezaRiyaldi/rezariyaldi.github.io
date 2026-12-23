@@ -1,0 +1,21 @@
+---
+layout: default
+lang: en
+title: "404 — Page not found — Reza Riyaldi"
+description: "The page you are looking for does not exist or has moved."
+permalink: /404.html
+sitemap: false
+---
+<main id="main" class="not-found">
+  <div class="container not-found__inner">
+    <p class="eyebrow mono">404 / Not found</p>
+    <h1>Page not found</h1>
+    <p class="lead">The page you are looking for does not exist or has moved.</p>
+    <p class="not-found__id" lang="id">Halaman yang Anda cari tidak ada atau sudah dipindahkan.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="{{ '/' | relative_url }}">{{ site.data.en.nav.home }} {% include icon.html name='arrowRight' %}</a>
+      <a class="btn btn--secondary" href="{{ '/id/' | relative_url }}" lang="id">{{ site.data.id.nav.home }}</a>
+      <a class="btn btn--ghost" href="{{ '/contact/' | relative_url }}">{{ site.data.en.nav.contact }}</a>
+    </div>
+  </div>
+</main>

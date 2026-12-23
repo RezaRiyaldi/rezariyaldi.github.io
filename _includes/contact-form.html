@@ -1,0 +1,37 @@
+{% assign f = t.contactForm %}
+<form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate
+  data-msg-name="{{ f.errName | escape }}" data-msg-email="{{ f.errEmail | escape }}" data-msg-message="{{ f.errMessage | escape }}" data-msg-captcha="{{ f.errCaptcha | escape }}" data-msg-success="{{ f.success | escape }}" data-msg-error="{{ f.error | escape }}" data-msg-network="{{ f.network | escape }}" data-submit-label="{{ f.submit | escape }}" data-sending-label="{{ f.sending | escape }}">
+  <input type="hidden" name="access_key" value="6b3d64b4-b2a7-42bd-b131-f912930f5d29">
+  <input type="hidden" name="subject" value="New submission from Portfolio Contact Form (GITHUB PAGE)">
+  <input type="hidden" name="from_name" value="Portfolio Contact Form">
+  <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="form-row">
+    <div class="field">
+      <label for="cf-name">{{ f.name }} <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-name" name="name" type="text" required autocomplete="name" placeholder="{{ f.namePlaceholder | escape }}" aria-describedby="cf-name-error">
+      <p class="field__error" id="cf-name-error" data-error-for="name" hidden></p>
+    </div>
+    <div class="field">
+      <label for="cf-email">{{ f.email }} <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" required autocomplete="email" placeholder="{{ f.emailPlaceholder | escape }}" aria-describedby="cf-email-error">
+      <p class="field__error" id="cf-email-error" data-error-for="email" hidden></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="cf-message">{{ f.message }} <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="cf-message" name="message" rows="6" required minlength="10" placeholder="{{ f.messagePlaceholder | escape }}" aria-describedby="cf-message-error"></textarea>
+    <p class="field__error" id="cf-message-error" data-error-for="message" hidden></p>
+  </div>
+
+  <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
+  <p class="form-note mono">{{ f.requiredNote }}</p>
+
+  <div id="cf-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+  <button type="submit" id="cf-submit" class="btn btn--primary">
+    <span data-submit-text>{{ f.submit }}</span>
+    <span class="spinner" aria-hidden="true" hidden></span>
+  </button>
+</form>

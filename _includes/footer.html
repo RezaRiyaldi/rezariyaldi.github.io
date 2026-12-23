@@ -1,0 +1,36 @@
+{% if lang == 'id' %}{% assign foot_base = '/id' %}{% else %}{% assign foot_base = '' %}{% endif %}
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="footer__name">{{ site.title }}</p>
+      <p class="footer__tagline">{{ t.footerTagline }}</p>
+    </div>
+    <nav class="footer__nav" aria-label="{{ t.footerNavLabel | escape }}">
+      <ul>
+        {% assign foot_items = 'home,projects,experience,about,blog,contact' | split: ',' %}
+        {% for key in foot_items %}
+          {% if key == 'home' %}
+            {% assign foot_href = foot_base | append: '/' %}
+          {% else %}
+            {% assign foot_href = foot_base | append: '/' | append: key | append: '/' %}
+          {% endif %}
+          <li><a href="{{ foot_href | relative_url }}">{{ t.nav[key] }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="footer__elsewhere">
+      <p class="eyebrow">{{ t.footerElsewhere }}</p>
+      <ul class="footer__social">
+        <li><a class="social-link" href="mailto:{{ site.data.site.email }}">{% include icon.html name='mail' %}<span>{{ site.data.site.email }}</span></a></li>
+        <li><a class="social-link" href="{{ site.data.site.github }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='github' %}<span>GitHub</span><span class="sr-only"> ({{ t.openInNewTab }})</span></a></li>
+        <li><a class="social-link" href="{{ site.data.site.linkedin }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='linkedin' %}<span>LinkedIn</span><span class="sr-only"> ({{ t.openInNewTab }})</span></a></li>
+        <li><a class="social-link" href="{{ site.data.site.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='whatsapp' %}<span>{{ t.whatsappLabel }}</span><span class="sr-only"> ({{ t.openInNewTab }})</span></a></li>
+        <li><a class="social-link" href="{{ site.data.site.cv | relative_url }}" download>{% include icon.html name='download' %}<span>{{ t.downloadCv }}</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__base">
+    <p>&copy; <span data-year>2026</span> {{ site.title }}. {{ t.footerRights }}</p>
+    <p class="mono">{{ t.footerSite }}</p>
+  </div>
+</footer>

@@ -1,0 +1,43 @@
+{% if lang == 'id' %}{% assign base = '/id' %}{% else %}{% assign base = '' %}{% endif %}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ base | append: '/' | relative_url }}" aria-label="{{ t.brandHome | escape }}">
+      <span class="brand__mark mono" aria-hidden="true">RR</span>
+      <span class="brand__text">
+        <span class="brand__name">{{ site.title }}</span>
+        <span class="brand__role mono">{{ t.role }}</span>
+      </span>
+    </a>
+
+    <div class="site-header__actions">
+      <div class="lang-switch" role="group" aria-label="{{ t.langLabel | escape }}">
+        <a href="{{ en_url | default: '/' | relative_url }}" hreflang="en" lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ id_url | default: '/id/' | relative_url }}" hreflang="id" lang="id"{% if lang == 'id' %} aria-current="true"{% endif %}>ID</a>
+      </div>
+
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="{{ t.themeToLight | escape }}" data-label-light="{{ t.themeToLight | escape }}" data-label-dark="{{ t.themeToDark | escape }}">
+        {% include icon.html name='sun' class='icon theme-toggle__sun' %}
+        {% include icon.html name='moon' class='icon theme-toggle__moon' %}
+      </button>
+
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{ t.menuOpen | escape }}" data-label-open="{{ t.menuOpen | escape }}" data-label-close="{{ t.menuClose | escape }}">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.navLabel | escape }}">
+      <ul class="site-nav__list">
+        {% assign nav_items = 'home,projects,experience,about,blog,contact' | split: ',' %}
+        {% for key in nav_items %}
+          {% if key == 'home' %}
+            {% assign nav_href = base | append: '/' %}
+          {% else %}
+            {% assign nav_href = base | append: '/' | append: key | append: '/' %}
+          {% endif %}
+          <li><a class="site-nav__link" href="{{ nav_href | relative_url }}"{% if page.nav == key %} aria-current="page"{% endif %}>{{ t.nav[key] }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
