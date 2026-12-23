@@ -1,0 +1,8 @@
+<div class="section-head" data-reveal>
+  {% if include.eyebrow and include.eyebrow != '' %}<p class="eyebrow">{{ include.eyebrow }}</p>{% endif %}
+  <h2>{{ include.title }}</h2>
+  {% if include.desc and include.desc != '' %}<p class="section-head__desc">{{ include.desc }}</p>{% endif %}
+  {% if include.link_url %}
+  <a class="link-arrow mono" href="{{ include.link_url | relative_url }}">{{ include.link_label }} {% include icon.html name='arrowRight' %}</a>
+  {% endif %}
+</div>

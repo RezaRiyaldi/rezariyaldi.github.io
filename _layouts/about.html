@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% assign page_data = t.aboutPage %}
+<main id="main">
+  <header class="container page-head">
+    <p class="eyebrow" data-reveal>{{ page_data.eyebrow }}</p>
+    <h1 data-reveal>{{ page_data.title }}</h1>
+    <p class="lead" data-reveal>{{ page_data.lead }}</p>
+  </header>
+
+  <section class="section section--flush" aria-label="{{ page_data.eyebrow | escape }}">
+    <div class="container about-grid">
+      <div class="about-story" data-reveal>
+        {% for paragraph in page_data.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      </div>
+      <aside class="focus-panel" aria-label="{{ page_data.focusTitle | escape }}" data-reveal>
+        <h2 class="mono">{{ page_data.focusTitle }}</h2>
+        <ul class="focus-list">
+          {% for item in page_data.focus %}
+          <li>
+            <span class="mono">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.text }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-label="{{ page_data.stepsTitle | escape }}">
+    <div class="container">
+      {% assign approach_label = 'Approach' %}
+      {% if lang == 'id' %}{% assign approach_label = 'Pendekatan' %}{% endif %}
+      {% include section-head.html eyebrow=approach_label title=page_data.stepsTitle %}
+      <ol class="steps-grid">
+        {% for step in page_data.steps %}
+        <li class="step-card" data-reveal>
+          <span class="mono">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {% include github-section.html %}
+</main>

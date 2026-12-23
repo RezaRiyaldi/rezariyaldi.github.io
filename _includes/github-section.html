@@ -1,0 +1,39 @@
+{% assign gh_page = t.aboutPage %}
+{% assign gh = site.data.github %}
+<section class="section section--surface" id="github" data-github-section data-github-user="{{ site.data.site.github_user }}" data-lang="{{ lang }}" data-labels="{{ t.githubEvents | jsonify | escape }}" data-msg-empty="{{ gh_page.githubActivityEmpty | escape }}">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">GitHub</p>
+      <h2>{{ gh_page.githubTitle }}</h2>
+      <p class="section-head__desc">{{ gh_page.githubDesc }}</p>
+    </div>
+
+    <div class="github-summary" data-reveal>
+      <dl class="github-stats">
+        <div class="github-stat"><dt class="mono">{{ gh_page.githubRepos }}</dt><dd data-github-stat="repos">{{ gh.fallback.publicRepos }}</dd></div>
+        <div class="github-stat"><dt class="mono">{{ gh_page.githubFollowers }}</dt><dd data-github-stat="followers">{{ gh.fallback.followers }}</dd></div>
+        <div class="github-stat"><dt class="mono">{{ gh_page.githubSince }}</dt><dd data-github-stat="since">{{ gh.fallback.since }}</dd></div>
+      </dl>
+      <a class="btn btn--secondary" href="{{ site.data.site.github }}" target="_blank" rel="noopener noreferrer">{{ gh_page.githubProfile }} {% include icon.html name='arrowUpRight' %}<span class="sr-only"> ({{ t.openInNewTab }})</span></a>
+    </div>
+
+    <ul class="repo-grid">
+      {% for repo in gh.repos %}
+      <li class="repo-card" data-reveal>
+        <p class="repo-card__lang mono">{{ repo.language | default: 'Code' }}</p>
+        <h3 class="repo-card__name"><a href="{{ repo.url }}" target="_blank" rel="noopener noreferrer">{{ repo.name }} {% include icon.html name='arrowUpRight' %}<span class="sr-only"> ({{ t.openInNewTab }})</span></a></h3>
+        <p class="repo-card__desc">{% if lang == 'id' %}{{ repo.desc_id }}{% else %}{{ repo.desc_en }}{% endif %}</p>
+        {% if repo.demo and repo.demo != '' %}
+        <a class="repo-card__demo mono" href="{{ repo.demo }}" target="_blank" rel="noopener noreferrer">{{ t.projectPage.demoLabel }} {% include icon.html name='arrowUpRight' %}<span class="sr-only"> ({{ t.openInNewTab }})</span></a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="github-activity" data-github-activity hidden>
+      <h3 class="mono">{{ gh_page.githubActivity }}</h3>
+      <ul class="github-activity__list" data-github-activity-list></ul>
+      <p class="github-activity__empty" data-github-activity-empty hidden>{{ gh_page.githubActivityEmpty }}</p>
+    </div>
+  </div>
+</section>

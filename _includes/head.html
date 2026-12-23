@@ -1,0 +1,116 @@
+{% if page.meta_key %}
+  {% assign meta = t.meta[page.meta_key] %}
+  {% assign seo_title = meta.title %}
+  {% assign seo_desc = meta.description %}
+{% else %}
+  {% assign seo_title = page.title %}
+  {% assign seo_desc = page.description %}
+{% endif %}
+{% if page.layout == 'post' %}
+  {% assign seo_title = page.title | append: ' — ' | append: site.title %}
+{% endif %}
+{% assign canonical = page.url | absolute_url %}
+{% assign og_type = 'website' %}
+{% if page.layout == 'post' or page.layout == 'project' %}{% assign og_type = 'article' %}{% endif %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ seo_title | escape }}</title>
+<meta name="description" content="{{ seo_desc | escape }}">
+{% if page.sitemap == false or page.layout == 'notfound' %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ canonical }}">
+{% if en_url and id_url %}
+<link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+<link rel="alternate" hreflang="id" href="{{ id_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
+{% endif %}
+<meta name="theme-color" content="#101318">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_desc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ '/asset/img/og-image.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.title | escape }} — {{ t.role | escape }}">
+<meta property="og:locale" content="{% if lang == 'id' %}id_ID{% else %}en_US{% endif %}">
+<meta property="og:locale:alternate" content="{% if lang == 'id' %}en_US{% else %}id_ID{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title | escape }}">
+<meta name="twitter:description" content="{{ seo_desc | escape }}">
+<meta name="twitter:image" content="{{ '/asset/img/og-image.jpg' | absolute_url }}">
+<meta name="twitter:image:alt" content="{{ site.title | escape }} — {{ t.role | escape }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/asset/img/favicon-32.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/asset/img/apple-touch-icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/asset/fonts/inter-400-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/asset/css/style.css' | relative_url }}">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}document.documentElement.classList.add('js')})();</script>
+{% if page.schema == 'home' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ site.url | append: '/#website' | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "inLanguage": "{% if lang == 'id' %}id-ID{% else %}en-US{% endif %}"
+    },
+    {
+      "@type": "Person",
+      "@id": {{ site.url | append: '/#person' | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "jobTitle": {{ t.role | jsonify }},
+      "description": {{ t.lead | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "email": {{ site.data.site.email | prepend: 'mailto:' | jsonify }},
+      "image": {{ '/asset/img/profile-800.jpg' | absolute_url | jsonify }},
+      "sameAs": [{{ site.data.site.github | jsonify }}, {{ site.data.site.linkedin | jsonify }}]
+    }
+  ]
+}
+</script>
+{% elsif page.schema == 'about' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.title | jsonify }},
+  "jobTitle": {{ t.role | jsonify }},
+  "description": {{ t.lead | jsonify }},
+  "url": {{ canonical | jsonify }},
+  "email": {{ site.data.site.email | prepend: 'mailto:' | jsonify }},
+  "image": {{ '/asset/img/profile-800.jpg' | absolute_url | jsonify }},
+  "sameAs": [{{ site.data.site.github | jsonify }}, {{ site.data.site.linkedin | jsonify }}]
+}
+</script>
+{% elsif page.layout == 'post' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
+  "inLanguage": "{% if lang == 'id' %}id-ID{% else %}en-US{% endif %}",
+  "author": {"@type": "Person", "name": {{ site.title | jsonify }}, "url": {{ site.url | append: '/' | jsonify }}},
+  "mainEntityOfPage": {{ canonical | jsonify }},
+  "image": {{ '/asset/img/og-image.jpg' | absolute_url | jsonify }}
+}
+</script>
+{% elsif page.layout == 'project' %}
+{% if lang == 'id' %}{% assign schema_name = page.title_id %}{% else %}{% assign schema_name = page.title_en %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": {{ schema_name | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "inLanguage": "{% if lang == 'id' %}id-ID{% else %}en-US{% endif %}",
+  "author": {"@type": "Person", "name": {{ site.title | jsonify }}, "url": {{ site.url | append: '/' | jsonify }}},
+  "url": {{ canonical | jsonify }}
+}
+</script>
+{% endif %}

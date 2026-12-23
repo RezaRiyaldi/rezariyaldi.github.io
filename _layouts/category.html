@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% if lang == 'id' %}{% assign base = '/id' %}{% else %}{% assign base = '' %}{% endif %}
+<main id="main">
+  <header class="container page-head">
+    <nav class="breadcrumb mono" aria-label="Breadcrumb">
+      <a href="{{ base | append: '/' | relative_url }}">{{ t.breadcrumbHome }}</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ base | append: '/projects/' | relative_url }}">{{ t.caseStudy.breadcrumb }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.category_label }}</span>
+    </nav>
+    <p class="eyebrow" data-reveal>{{ t.categoryPage.eyebrow }}</p>
+    <h1 data-reveal>{{ page.category_label }}</h1>
+  </header>
+
+  <section class="section section--flush" aria-label="{{ page.category_label | escape }}">
+    <div class="container">
+      <div class="project-grid project-grid--two">
+        {% assign cat_count = 0 %}
+        {% for p in site.data.public_projects %}
+          {% if p.category_slug == page.category_slug %}
+            {% assign cat_count = cat_count | plus: 1 %}
+            {% include project-card.html project=p lang=lang index=cat_count %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if cat_count == 0 %}<p class="empty" data-reveal>{{ t.categoryPage.empty }}</p>{% endif %}
+      <div class="page-foot-cta" data-reveal>
+        <a class="btn btn--secondary" href="{{ base | append: '/projects/' | relative_url }}">{% include icon.html name='arrowLeft' %} {{ t.categoryPage.back }}</a>
+      </div>
+    </div>
+  </section>
+</main>

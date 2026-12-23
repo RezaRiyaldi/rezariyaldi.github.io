@@ -1,0 +1,4 @@
+{% assign month_index = include.date | date: "%-m" | minus: 1 %}
+{% assign day = include.date | date: "%-d" %}
+{% assign year = include.date | date: "%Y" %}
+{% if include.lang == 'id' %}{{ day }} {{ site.data.id.months[month_index] }} {{ year }}{% else %}{{ site.data.en.months[month_index] }} {{ day }}, {{ year }}{% endif %}

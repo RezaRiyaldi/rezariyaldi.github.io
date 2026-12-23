@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% assign page_data = t.experiencePage %}
+<main id="main">
+  <header class="container page-head">
+    <p class="eyebrow" data-reveal>{{ page_data.eyebrow }}</p>
+    <h1 data-reveal>{{ page_data.title }}</h1>
+    <p class="lead" data-reveal>{{ page_data.desc }}</p>
+  </header>
+
+  <section class="section section--flush" aria-label="{{ page_data.jobsTitle | escape }}">
+    <div class="container">
+      <h2 class="mono section-label" data-reveal>{{ page_data.jobsTitle }}</h2>
+      <ol class="timeline">
+        {% for job in page_data.jobs %}
+        <li class="timeline__item" data-reveal>
+          <p class="timeline__period mono">{{ job.period }}</p>
+          <div class="timeline__card">
+            <h3 class="timeline__role">{{ job.role }}</h3>
+            <p class="timeline__company">{{ job.company }}</p>
+            <p class="timeline__summary">{{ job.summary }}</p>
+            <ul class="bullets">{% for bullet in job.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
+            <ul class="tags">{% for tag in job.tags %}<li class="tag mono">{{ tag }}</li>{% endfor %}</ul>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-label="{{ page_data.educationTitle | escape }}">
+    <div class="container">
+      <h2 class="mono section-label" data-reveal>{{ page_data.educationTitle }}</h2>
+      <article class="edu-card" data-reveal>
+        <p class="eyebrow">{{ page_data.education.school }}</p>
+        <h3>{{ page_data.education.degree }}</h3>
+        <p class="edu-card__status mono">{{ page_data.education.status }}</p>
+        <p class="edu-card__note">{{ page_data.education.note }}</p>
+      </article>
+    </div>
+  </section>
+</main>

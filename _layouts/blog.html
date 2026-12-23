@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data[lang] %}
+{% if lang == 'id' %}{% assign base = '/id' %}{% else %}{% assign base = '' %}{% endif %}
+{% assign page_data = t.blogPage %}
+{% assign lang_posts = site.data.lang_posts[lang] %}
+<main id="main">
+  <header class="container page-head">
+    <p class="eyebrow" data-reveal>{{ page_data.eyebrow }}</p>
+    <h1 data-reveal>{{ page_data.title }}</h1>
+    <p class="lead" data-reveal>{{ page_data.desc }}</p>
+  </header>
+
+  <section class="section section--flush" aria-label="{{ page_data.eyebrow | escape }}">
+    <div class="container">
+      {% if lang_posts.size > 0 %}
+      <div class="post-list">
+        {% for post in lang_posts %}
+          {% include post-card.html post=post lang=lang %}
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty" data-reveal>{{ page_data.empty }}</p>
+      {% endif %}
+    </div>
+  </section>
+</main>

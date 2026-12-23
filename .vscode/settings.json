@@ -1,0 +1,19 @@
+{
+  "liveServer.settings.root": "/_site",
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    "_projects/**",
+    "_docs/**",
+    "_archive/**",
+    "_layouts/**",
+    "_includes/**",
+    "_data/**",
+    "_plugins/**",
+    "_posts/**",
+    "asset/**",
+    "**/*.md",
+    "**/*.yml",
+    "Gemfile",
+    "Gemfile.lock"
+  ]
+}
