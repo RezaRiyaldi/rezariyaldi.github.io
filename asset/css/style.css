@@ -2271,6 +2271,34 @@ button {
 
 /* ---------- Responsive ---------- */
 
+@media (min-width: 900px) {
+  .site-header__actions {
+    order: 3;
+  }
+
+  .site-nav {
+    order: 2;
+    flex-basis: auto;
+  }
+
+  .js .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.35rem;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .site-nav__link {
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
