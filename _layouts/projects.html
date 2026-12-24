@@ -42,4 +42,19 @@ layout: default
       </div>
     </div>
   </section>
+
+  <section class="section section--surface" id="repositories" aria-labelledby="repos-title" data-github-repos data-github-user="{{ site.data.site.github_user }}" data-lang="{{ lang }}" data-msg-loading="{{ t.projectsPage.reposLoading | escape }}" data-msg-error="{{ t.projectsPage.reposError | escape }}" data-msg-nodesc="{{ t.projectsPage.reposNoDesc | escape }}" data-msg-count="{{ t.projectsPage.reposCount | escape }}" data-label-demo="{{ t.projectPage.demoLabel | escape }}" data-curated="{{ site.data.github.repos | jsonify | escape }}">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">{{ t.projectsPage.reposEyebrow }}</p>
+        <h2 id="repos-title">{{ t.projectsPage.reposTitle }}</h2>
+        <p class="section-head__desc">{{ t.projectsPage.reposDesc }}</p>
+      </div>
+      <p class="note mono" data-repo-status hidden></p>
+      <ul class="repo-grid" data-repo-list hidden></ul>
+      <div class="page-foot-cta" data-reveal>
+        <a class="btn btn--secondary" href="{{ site.data.site.github }}" target="_blank" rel="noopener noreferrer">{% include icon.html name='github' %} {{ t.openGithub }}<span class="sr-only"> ({{ t.openInNewTab }})</span></a>
+      </div>
+    </div>
+  </section>
 </main>

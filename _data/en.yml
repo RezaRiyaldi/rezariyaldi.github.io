@@ -194,6 +194,13 @@ projectsPage:
   title: "Selected work, described honestly."
   desc: "These case studies focus on the problem, my role, and the technical approach. Employer and client names, internal codes, and private metrics are left out. Each project was delivered as part of a team."
   note: "Project titles are generic. Internal system names are not published."
+  reposEyebrow: "GitHub"
+  reposTitle: "All public repositories"
+  reposDesc: "Every public repository on GitHub, newest first. The case studies above cover selected work in more detail. Private and client repositories are described there without public links."
+  reposCount: "public repositories on GitHub"
+  reposLoading: "Loading repositories from GitHub…"
+  reposError: "Could not load repositories right now. Open the GitHub profile to see all of them."
+  reposNoDesc: "No description provided."
 experiencePage:
   eyebrow: "Experience"
   title: "Experience"

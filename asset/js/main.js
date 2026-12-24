@@ -293,6 +293,125 @@
     });
   }
 
+  /* ---------- All public repositories (Projects page, GitHub API + cache) ---------- */
+  $$('[data-github-repos]').forEach(function (root) {
+    var ghUser = root.dataset.githubUser;
+    var lang = root.dataset.lang === 'id' ? 'id' : 'en';
+    var list = $('[data-repo-list]', root);
+    var statusEl = $('[data-repo-status]', root);
+    if (!ghUser || !list) return;
+
+    var curated = {};
+    try {
+      JSON.parse(root.dataset.curated || '[]').forEach(function (item) {
+        if (item && item.name) curated[item.name] = item;
+      });
+    } catch (error) {
+      curated = {};
+    }
+
+    var setStatus = function (text) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.hidden = !text;
+    };
+
+    var renderRepos = function (repos) {
+      if (!Array.isArray(repos) || !repos.length) return;
+      list.textContent = '';
+      var fragment = document.createDocumentFragment();
+      var demoLabel = root.dataset.labelDemo || 'Live demo';
+
+      repos.forEach(function (repo) {
+        var extra = curated[repo.name] || {};
+        var desc = lang === 'id'
+          ? extra.desc_id || extra.desc_en || ''
+          : extra.desc_en || extra.desc_id || '';
+        if (!desc) desc = repo.description || root.dataset.msgNodesc || '';
+        var demo = extra.demo || '';
+
+        var li = document.createElement('li');
+        li.className = 'repo-card';
+
+        var langEl = document.createElement('p');
+        langEl.className = 'repo-card__lang mono';
+        langEl.textContent = repo.language || 'Code';
+        li.appendChild(langEl);
+
+        var nameEl = document.createElement('h3');
+        nameEl.className = 'repo-card__name';
+        var link = document.createElement('a');
+        link.href = repo.html_url || 'https://github.com/' + ghUser + '/' + repo.name;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = repo.name + ' \u2197';
+        nameEl.appendChild(link);
+        li.appendChild(nameEl);
+
+        if (desc) {
+          var descEl = document.createElement('p');
+          descEl.className = 'repo-card__desc';
+          descEl.textContent = desc;
+          li.appendChild(descEl);
+        }
+
+        if (demo) {
+          var demoEl = document.createElement('a');
+          demoEl.className = 'repo-card__demo mono';
+          demoEl.href = demo;
+          demoEl.target = '_blank';
+          demoEl.rel = 'noopener noreferrer';
+          demoEl.textContent = demoLabel + ' \u2197';
+          li.appendChild(demoEl);
+        }
+
+        fragment.appendChild(li);
+      });
+
+      list.appendChild(fragment);
+      list.hidden = false;
+      setStatus(repos.length + ' ' + (root.dataset.msgCount || ''));
+    };
+
+    var cacheKey = 'gh-repos:v1:' + ghUser;
+    var CACHE_TTL = 6 * 60 * 60 * 1000;
+    var cached = null;
+    try {
+      var raw = localStorage.getItem(cacheKey);
+      if (raw) cached = JSON.parse(raw);
+    } catch (error) {
+      cached = null;
+    }
+
+    if (cached && Array.isArray(cached.repos) && Date.now() - cached.at < CACHE_TTL) {
+      renderRepos(cached.repos);
+      return;
+    }
+
+    setStatus(root.dataset.msgLoading || '');
+    var url = 'https://api.github.com/users/' + encodeURIComponent(ghUser) + '/repos?per_page=100&sort=updated&direction=desc';
+    fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (response) {
+        if (!response.ok) throw new Error('GitHub API ' + response.status);
+        return response.json();
+      })
+      .then(function (repos) {
+        renderRepos(repos);
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), repos: repos }));
+        } catch (error) {
+          /* storage may be disabled */
+        }
+      })
+      .catch(function () {
+        if (cached && Array.isArray(cached.repos)) {
+          renderRepos(cached.repos);
+        } else {
+          setStatus(root.dataset.msgError || '');
+        }
+      });
+  });
+
   /* ---------- GitHub profile summary + activity (cached, static fallback) ---------- */
   var githubSection = $('[data-github-section]');
   if (githubSection) {

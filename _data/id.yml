@@ -194,6 +194,13 @@ projectsPage:
   title: "Karya pilihan, dijelaskan apa adanya."
   desc: "Studi kasus ini berfokus pada masalah, peran saya, dan pendekatan teknis. Nama perusahaan, klien, kode internal, dan metrik privat tidak dicantumkan. Setiap proyek dikerjakan sebagai bagian dari tim."
   note: "Judul proyek dibuat generik. Nama sistem internal tidak dipublikasikan."
+  reposEyebrow: "GitHub"
+  reposTitle: "Semua repositori publik"
+  reposDesc: "Semua repositori publik di GitHub, terbaru lebih dulu. Studi kasus di atas membahas karya pilihan secara lebih rinci. Repositori privat dan klien dijelaskan di sana tanpa tautan publik."
+  reposCount: "repositori publik di GitHub"
+  reposLoading: "Memuat repositori dari GitHub…"
+  reposError: "Tidak dapat memuat repositori saat ini. Buka profil GitHub untuk melihat semuanya."
+  reposNoDesc: "Belum ada deskripsi."
 experiencePage:
   eyebrow: "Pengalaman"
   title: "Pengalaman"
